@@ -17,7 +17,7 @@
     "url": "https://github.com/lgmorand/github-action-generate-relnotes/issues"
   },
   "devDependencies": {
-    "typescript": "^3.9.4"
+    "typescript": "^5.9.3"
   },
   "homepage": "https://github.com/lgmorand/github-action-generate-relnotes#readme",
   "dependencies": {
