@@ -15,22 +15,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Generate release + changelog
-        id: relnotes
+        id: genRelease
         uses: ./
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
-          newTag: ${{ github.event.inputs.tag }}
+          newTag: ${{ inputs.tag }}
           generateArtifact: true
         
-      - name: Test the generated release notes
-        run: echo "${{ steps.relnotes.outputs.relnotes }}"
+      - name: Show the generated release notes
+        env:
+          RELEASE_NOTES: ${{ steps.genRelease.outputs.relnotes }}
+        run: printf '%s\n' "$RELEASE_NOTES" >> "$GITHUB_STEP_SUMMARY"
         
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: changelog
           path: changelog.txt

@@ -17,7 +17,7 @@
     "url": "https://github.com/lgmorand/github-action-generate-relnotes/issues"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.0.0",
     "@vercel/ncc": "^0.38.4",
     "typescript": "^5.9.3"
   },

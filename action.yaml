@@ -13,11 +13,11 @@ inputs:
     required: true
   generateArtifact:
     description: 'Generates a changelog.txt'
-    required: true
-    default: 'true'
+    required: false
+    default: 'false'
 outputs:
   relnotes:
     description: The generated release notes
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'

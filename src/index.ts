@@ -10,11 +10,10 @@ export async function start(): Promise<void>
     // retrieving parameters
     const token = core.getInput("githubToken");
     const newTag = core.getInput("newTag"); 
-    const isChangeLogEnabled = core.getInput("generateArtifact"); 
+    const isChangeLogEnabled = core.getBooleanInput("generateArtifact");
 
-    core.debug("Token: ${token}");
-    core.debug("Tag: ${newTag}");
-    core.debug("Generate changelog: ${isChangeLogEnabled}");
+    core.debug(`Tag: ${newTag}`);
+    core.debug(`Generate changelog: ${isChangeLogEnabled}`);
 
     // retrieving tag
     const tag = await git.getLastTag();
@@ -24,7 +23,7 @@ export async function start(): Promise<void>
     {
       const messages = await git.getCommits(tag)
       const releaseNotes = text.toList(messages);
-      core.debug("Releases notes: ${releaseNotes}");
+      core.debug(`Releases notes: ${releaseNotes}`);
       
       // create release
       await release.createRelease(newTag, token, releaseNotes);
@@ -39,9 +38,9 @@ export async function start(): Promise<void>
     }
     
   } 
-  catch (error: any) 
+  catch (error) 
   {
-    core.setFailed(error.message)
+    core.setFailed(error instanceof Error ? error.message : String(error));
   }
 }
 

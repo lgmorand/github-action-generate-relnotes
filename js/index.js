@@ -54,17 +54,16 @@ function start() {
             // retrieving parameters
             const token = core.getInput("githubToken");
             const newTag = core.getInput("newTag");
-            const isChangeLogEnabled = core.getInput("generateArtifact");
-            core.debug("Token: ${token}");
-            core.debug("Tag: ${newTag}");
-            core.debug("Generate changelog: ${isChangeLogEnabled}");
+            const isChangeLogEnabled = core.getBooleanInput("generateArtifact");
+            core.debug(`Tag: ${newTag}`);
+            core.debug(`Generate changelog: ${isChangeLogEnabled}`);
             // retrieving tag
             const tag = yield git.getLastTag();
             // retrieving history message
             if (tag != '') {
                 const messages = yield git.getCommits(tag);
                 const releaseNotes = text.toList(messages);
-                core.debug("Releases notes: ${releaseNotes}");
+                core.debug(`Releases notes: ${releaseNotes}`);
                 // create release
                 yield release.createRelease(newTag, token, releaseNotes);
                 if (isChangeLogEnabled) {
@@ -75,7 +74,7 @@ function start() {
             }
         }
         catch (error) {
-            core.setFailed(error.message);
+            core.setFailed(error instanceof Error ? error.message : String(error));
         }
     });
 }

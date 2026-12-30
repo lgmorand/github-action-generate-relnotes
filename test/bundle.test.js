@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 
-async function runBundle(status) {
+async function runBundle(status, generateArtifact = 'true') {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'relnotes-bundle-'));
   const repo = path.join(temp, 'repo');
   const bundle = path.join(temp, 'action', 'index.js');
@@ -50,7 +50,7 @@ async function runBundle(status) {
       GITHUB_OUTPUT: output,
       INPUT_GITHUBTOKEN: 'test-token',
       INPUT_NEWTAG: 'v2',
-      INPUT_GENERATEARTIFACT: 'true'
+      INPUT_GENERATEARTIFACT: generateArtifact
     };
     const result = await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, [bundle], { cwd: repo, env });
@@ -85,6 +85,13 @@ test('isolated bundle creates a release and publishes its output', async () => {
   assert.match(result.changelog, /add feature/);
   assert.match(result.output, /relnotes<<|relnotes=/);
   assert.match(result.output, /add feature/);
+});
+
+test('isolated bundle writes no changelog when generateArtifact is false', async () => {
+  const result = await runBundle(201, 'false');
+  assert.equal(result.code, 0, result.logs);
+  assert.equal(result.requests.length, 1);
+  assert.equal(result.changelog, null);
 });
 
 test('isolated bundle fails when release creation fails', async () => {

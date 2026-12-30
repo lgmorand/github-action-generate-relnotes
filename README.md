@@ -20,7 +20,7 @@ dependencies. After modifying the TypeScript source, run `npm ci` followed by
 `npm test` to verify the bundle without an installed `node_modules` directory.
 
 ``` yaml
-- uses: actions/checkout@v5
+- uses: actions/checkout@v7
   with:
     fetch-depth: 0
 
@@ -29,7 +29,7 @@ dependencies. After modifying the TypeScript source, run `npm ci` followed by
   uses: ./
   with:
     githubToken: ${{ secrets.GITHUB_TOKEN }}
-    newTag: ${{ github.event.inputs.tag }}
-    generateArtifact: true
+    newTag: ${{ inputs.tag }}
+    generateArtifact: true # optional, false by default
 ```
 
