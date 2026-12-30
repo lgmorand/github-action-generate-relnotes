@@ -8,7 +8,7 @@ They updated the version of @actions/github AFTER the publication of the book. D
 | version | signature |
 |--|---|
 |4.X|octokit.repos.createRelease()|
-|5.X|octokit.rest.repos.createRelease()|
+|5.X and later|octokit.rest.repos.createRelease()|
 
 ## Description
 
