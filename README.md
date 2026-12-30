@@ -14,6 +14,10 @@ They updated the version of @actions/github AFTER the publication of the book. D
 
 Sample GitHub Action to generate release notes based on commits
 
+The action runs the committed `dist/index.js` bundle, which includes its runtime
+dependencies. After modifying the TypeScript source, run `npm ci` followed by
+`npm run build`, then commit the updated `js/` and `dist/` files. Run
+`npm test` to verify the bundle without an installed `node_modules` directory.
 
 ``` yaml
 - uses: actions/checkout@v5

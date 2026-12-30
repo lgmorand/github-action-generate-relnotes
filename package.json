@@ -2,10 +2,10 @@
   "name": "github-action-generate-relnotes",
   "version": "1.0.0",
   "description": "GitHub Action which generates release notes from commits messages",
-  "main": "js/index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc && ncc build js/index.js -o dist --minify --license licenses.txt",
+    "test": "node --test test/bundle.test.js"
   },
   "repository": {
     "type": "git",
@@ -17,7 +17,8 @@
     "url": "https://github.com/lgmorand/github-action-generate-relnotes/issues"
   },
   "devDependencies": {
-    "typescript": "^3.9.4"
+    "@vercel/ncc": "^0.38.4",
+    "typescript": "^5.9.3"
   },
   "homepage": "https://github.com/lgmorand/github-action-generate-relnotes#readme",
   "dependencies": {
